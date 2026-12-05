@@ -699,11 +699,11 @@
 
           <div class="form-grid">
             <div class="field full">
-              <label class="lbl" for="about">Tell us a little about yourself <span class="req">*</span> <span class="note">(150–200 words)</span></label>
+              <label class="lbl" for="about">Tell us a little about yourself <span class="req">*</span> <span class="note">(up to 200 words)</span></label>
               <textarea id="about" maxlength="2500" required aria-describedby="about-count about-err"></textarea>
               <div class="meta-row">
                 <p class="error" id="about-err" role="alert"></p>
-                <p class="counter" id="about-count" aria-live="polite">0 words · aim for 150–200</p>
+                <p class="counter" id="about-count" aria-live="polite">0 / 200 words</p>
               </div>
             </div>
 
@@ -743,11 +743,11 @@
             </div>
 
             <div class="field full">
-              <label class="lbl" for="idea">Describe your idea. What is the main message you want the audience to take away? <span class="req">*</span> <span class="note">(150–250 words)</span></label>
+              <label class="lbl" for="idea">Describe your idea. What is the main message you want the audience to take away? <span class="req">*</span> <span class="note">(up to 250 words)</span></label>
               <textarea id="idea" class="tall" maxlength="3200" required aria-describedby="idea-count idea-err"></textarea>
               <div class="meta-row">
                 <p class="error" id="idea-err" role="alert"></p>
-                <p class="counter" id="idea-count" aria-live="polite">0 words · aim for 150–250</p>
+                <p class="counter" id="idea-count" aria-live="polite">0 / 250 words</p>
               </div>
             </div>
 
@@ -886,11 +886,10 @@
     }
 
     /* ============ VALIDATION ============ */
-    function wordRange(min, max) {
+    function wordLimit(max) {
       return (v) => {
         const n = countWords(v);
         if (n === 0) return "This question is required.";
-        if (n < min) return "Please write at least " + min + " words (you have " + n + ").";
         if (n > max) return "Please keep it to " + max + " words or fewer (you have " + n + ").";
         return "";
       };
@@ -942,7 +941,7 @@
       },
       about: {
         el: $("about"), err: $("about-err"),
-        check: wordRange(150, 200)
+        check: wordLimit(200)
       },
       title: {
         el: $("talk-title"), err: $("talk-title-err"),
@@ -950,7 +949,7 @@
       },
       idea: {
         el: $("idea"), err: $("idea-err"),
-        check: wordRange(150, 250)
+        check: wordLimit(250)
       },
       worth: {
         el: $("worth"), err: $("worth-err"),
@@ -977,19 +976,19 @@
     });
 
     /* live word counters */
-    function setupCounter(textarea, counter, min, max) {
+    function setupCounter(textarea, counter, max) {
       const update = () => {
         const n = countWords(textarea.value);
-        counter.textContent = n + (n === 1 ? " word" : " words") + " · aim for " + min + "–" + max;
-        counter.classList.toggle("ok", n >= min && n <= max);
+        counter.textContent = n + " / " + max + " words";
+        counter.classList.toggle("ok", n > 0 && n <= max);
         counter.classList.toggle("over", n > max);
       };
       textarea.addEventListener("input", update);
       update();
       return update;
     }
-    const updateAboutCount = setupCounter($("about"), $("about-count"), 150, 200);
-    const updateIdeaCount = setupCounter($("idea"), $("idea-count"), 150, 250);
+    const updateAboutCount = setupCounter($("about"), $("about-count"), 200);
+    const updateIdeaCount = setupCounter($("idea"), $("idea-count"), 250);
 
     /* radio group */
     function speakingValue() {
@@ -1179,4 +1178,3 @@
   </script>
 </body>
 </html>
-
