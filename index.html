@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak at TEDxAASTMT | Speaker Application</title>
+  <meta name="description" content="Have an idea worth sharing? Apply to speak at TEDxAASTMT.">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <style>
+    :root {
+      --page: #0b0b0c;
+      --paper: #f7f5f2;
+      --ink: #111;
+      --muted: #8d8d94;
+      --red: #EB0028;
+      --red-deep: #b81d12;
+      --ok: #1f7a3d;
+      --line: rgba(255, 255, 255, .12);
+      --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      --gutter: clamp(1.1rem, 4vw, 2.5rem);
+      --wrap: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--body);
+      color: #fff;
+      line-height: 1.55;
+      background:
+        radial-gradient(60rem 38rem at 85% -10%, rgba(235, 0, 40, .30), transparent 60%),
+        radial-gradient(40rem 30rem at -10% 45%, rgba(235, 0, 40, .12), transparent 60%),
+        var(--page);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .red { color: var(--red); }
+
+    .wordmark {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      letter-spacing: -.05em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .wordmark .red { font-size: 1.05em; }
+
+    /* ---------- header ---------- */
+    .top { border-bottom: 1px solid var(--line); }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 1.1rem var(--gutter);
+    }
+    .top-link {
+      font-size: .82rem;
+      font-weight: 800;
+      padding: .5rem .95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04);
+      transition: background .15s, border-color .15s;
+    }
+    .top-link:hover { background: var(--red); border-color: var(--red); }
+
+    /* ---------- stage ---------- */
+    main {
+      flex: 1;
+      max-width: var(--wrap);
+      width: 100%;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+      display: grid;
+      gap: clamp(2.6rem, 7vw, 5rem);
+    }
+
+    .rule {
+      height: 6px;
+      margin-bottom: clamp(1.4rem, 3vw, 2rem);
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--red) 0 84px, rgba(255, 255, 255, .2) 84px 100%);
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.1rem, 8.2vw, 5.9rem);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .lede {
+      max-width: 62ch;
+      margin-top: clamp(1.2rem, 3vw, 1.7rem);
+      color: #c9c9cf;
+      font-size: clamp(.98rem, 1.6vw, 1.08rem);
+    }
+    .hero-cta { margin-top: 1.6rem; }
+
+    /* ---------- section heading ---------- */
+    .sec-head { margin-bottom: clamp(1.4rem, 3vw, 2rem); }
+    .sec-head .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #ff97a6;
+    }
+    .sec-head .kicker::before {
+      content: "";
+      width: .42rem; height: .42rem;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(235, 0, 40, .22);
+    }
+    .sec-head h2 {
+      margin-top: .55rem;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 5vw, 2.9rem);
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+
+    /* ---------- tip cards ---------- */
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.9rem, 2vw, 1.3rem);
+    }
+    .tip-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 1.9rem 1.7rem 1.7rem;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+    }
+    .tip-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: var(--red);
+    }
+    .tip-card h3 {
+      margin-top: .95rem;
+      font-family: var(--display);
+      font-size: 1.5rem;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .tip-card p {
+      margin-top: .6rem;
+      font-size: .93rem;
+      color: #5b5b62;
+    }
+
+    .num {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      padding: .3rem .6rem;
+      border-radius: 999px;
+      background: rgba(235, 0, 40, .07);
+      border: 1px solid rgba(235, 0, 40, .2);
+      font-family: var(--display);
+      font-size: .68rem;
+      letter-spacing: .18em;
+      color: var(--red);
+    }
+
+    /* ---------- apply panel ---------- */
+    .apply-panel {
+      position: relative;
+      scroll-margin-top: 1.5rem;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: clamp(1.6rem, 4vw, 2.5rem);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+      overflow: hidden;
+    }
+    .apply-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: var(--red);
+    }
+    .apply-panel > h2 {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      letter-spacing: -.045em;
+      line-height: 1.03;
+    }
+    .apply-panel .sub {
+      margin: .55rem 0 1.7rem;
+      max-width: 62ch;
+      font-size: .95rem;
+      color: #5b5b62;
+    }
+    .req-note { font-size: .82rem; color: #6c6c73; margin-top: -.9rem; margin-bottom: 1.6rem; }
+    .req-note b { color: var(--red); }
+
+    /* form blocks (the 4 parts of the application) */
+    .form-block + .form-block {
+      margin-top: 1.2rem;
+      padding-top: 1.9rem;
+      border-top: 1px solid #e2ddd4;
+    }
+    .block-head {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.3rem;
+    }
+    .block-head h3 {
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+      letter-spacing: -.04em;
+      line-height: 1.05;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field { margin-bottom: 1.15rem; min-width: 0; }
+    fieldset.field { border: 0; }
+    .lbl {
+      display: block;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: .45rem;
+    }
+    .lbl .req { color: var(--red); }
+    .lbl .note { font-weight: 400; letter-spacing: .03em; text-transform: none; }
+
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: .9rem 1rem;
+      border-radius: 12px;
+      border: 2px solid #dcd8d2;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+    textarea.tall { min-height: 220px; }
+    input[type="text"]:hover, input[type="email"]:hover, input[type="tel"]:hover, input[type="url"]:hover,
+    textarea:hover { border-color: #bdb8b0; }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="url"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(235, 0, 40, .16);
+    }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] {
+      border-color: var(--red-deep);
+      background: #fff6f5;
+    }
+
+    .hint { font-size: .78rem; color: #6c6c73; margin-top: .3rem; }
+    .error { font-size: .82rem; font-weight: 700; color: var(--red-deep); min-height: 1.15em; margin-top: .25rem; }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .4rem 1rem;
+      flex-wrap: wrap;
+    }
+    .counter {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #6c6c73;
+      margin-top: .3rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter.ok { color: var(--ok); }
+    .counter.over { color: var(--red-deep); }
+
+    /* radio choices */
+    .choices { display: grid; gap: .6rem; }
+    .choice { position: relative; display: block; cursor: pointer; }
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      width: 1px; height: 1px;
+    }
+    .choice span {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .85rem 1rem;
+      border-radius: 12px;
+      border: 2px solid #dcd8d2;
+      background: #fff;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: border-color .15s, background .15s;
+    }
+    .choice span::before {
+      content: "";
+      flex: none;
+      width: 1.1rem; height: 1.1rem;
+      border-radius: 50%;
+      border: 2px solid #bdb8b0;
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .choice:hover span { border-color: #bdb8b0; }
+    .choice input:checked + span {
+      border-color: var(--red);
+      background: #fff7f8;
+    }
+    .choice input:checked + span::before {
+      border-color: var(--red);
+      box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px var(--red);
+    }
+    .choice input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+    .choices[aria-invalid="true"] .choice span { border-color: var(--red-deep); background: #fff6f5; }
+
+    /* photo picker */
+    .photo-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .photo-preview {
+      flex: none;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #ece8e1;
+      border: 2px dashed #cfc9bf;
+      color: #9c968c;
+    }
+    .photo-preview.has-img { border: 3px solid var(--red); }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-preview svg { width: 34px; height: 34px; }
+    .photo-row.invalid .photo-preview { border-color: var(--red-deep); background: #fff6f5; }
+    .photo-actions { display: grid; gap: .4rem; min-width: 0; }
+    .file-input {
+      position: absolute;
+      width: 1px; height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .file-btn {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .72rem 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #dcd8d2;
+      background: #fff;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .file-btn:hover { border-color: var(--red); color: var(--red); }
+    .file-input:focus-visible + .photo-row .file-btn,
+    .file-input:focus + .photo-row .file-btn { outline: 3px solid var(--red); outline-offset: 2px; }
+    .file-name {
+      font-size: .88rem;
+      font-weight: 600;
+      color: #6c6c73;
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      display: none;
+      margin-bottom: 1.1rem;
+      padding: .85rem 1rem;
+      border-radius: 12px;
+      background: #fdeceb;
+      border: 1px solid #f3b9b5;
+      color: var(--red-deep);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .notice.show { display: block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      border: 2px solid var(--red);
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .15s, transform .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--red-deep); border-color: var(--red-deep); }
+    .btn:active { transform: translateY(1px); }
+    .btn.block { width: 100%; margin-top: .8rem; }
+    .btn[disabled] { opacity: .6; cursor: not-allowed; }
+
+    /* success state */
+    .done { text-align: center; padding: clamp(1rem, 3vw, 2rem) 0 .5rem; }
+    .done[hidden] { display: none; }
+    .done-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 14px 30px rgba(235, 0, 40, .32);
+      color: #fff;
+    }
+    .done-icon svg { width: 30px; height: 30px; }
+    .done h2 {
+      margin-top: 1.2rem;
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -.045em;
+      line-height: 1.03;
+    }
+    .done p {
+      max-width: 52ch;
+      margin: .7rem auto 0;
+      font-size: .95rem;
+      color: #5b5b62;
+    }
+    .done .btn { margin-top: 1.6rem; }
+
+    /* ---------- footer ---------- */
+    footer {
+      background: #060607;
+      border-top: 1px solid var(--line);
+    }
+    .foot-inner {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 1.8rem var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem 2rem;
+      flex-wrap: wrap;
+    }
+
+    .socials { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem 1rem .55rem .8rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 700;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .socials a:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
+    .socials svg { width: 20px; height: 20px; flex: none; }
+
+    .legal {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 1.1rem var(--gutter) 1.6rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: .3rem 2rem;
+      flex-wrap: wrap;
+      font-size: .78rem;
+      color: #8a8a91;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1000px) {
+      .tip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tip-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 700px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .wordmark { font-size: 1.15rem; }
+      .top-link { font-size: .74rem; padding: .45rem .8rem; }
+
+      main { padding: 2rem var(--gutter) 3.5rem; gap: 2.8rem; }
+      .hero h1 { line-height: 1; }
+
+      .tip-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .tip-card:last-child { grid-column: auto; }
+      .tip-card { padding: 1.5rem 1.3rem 1.3rem; border-radius: 18px; }
+      .tip-card h3 { font-size: 1.35rem; }
+      .tip-card p { font-size: .9rem; }
+
+      .apply-panel { padding: 1.4rem 1.1rem; border-radius: 18px; }
+      .apply-panel .sub { font-size: .88rem; margin-bottom: 1.4rem; }
+      .lbl { font-size: .7rem; }
+
+      input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea {
+        font-size: 16px; /* prevents iOS zoom on focus */
+        padding: .8rem .85rem;
+        border-radius: 10px;
+      }
+      textarea { min-height: 130px; }
+      textarea.tall { min-height: 180px; }
+      .choice span { font-size: .9rem; padding: .8rem .85rem; }
+
+      .photo-preview { width: 72px; height: 72px; }
+      .file-btn { padding: .7rem .9rem; font-size: .84rem; }
+      .file-name { font-size: .8rem; }
+
+      .btn { padding: .9rem 1rem; font-size: .95rem; }
+
+      .foot-inner { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+      .socials { width: 100%; flex-wrap: nowrap; gap: .4rem; }
+      .socials li { flex: 1 1 0; min-width: 0; }
+      .socials a {
+        width: 100%;
+        justify-content: center;
+        gap: .35rem;
+        padding: .6rem .25rem;
+        font-size: clamp(.64rem, 2.9vw, .86rem);
+        white-space: nowrap;
+      }
+      .socials svg { width: 17px; height: 17px; }
+
+      .legal { flex-direction: column; gap: .4rem; }
+    }
+
+    @media (max-width: 360px) {
+      :root { --gutter: 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .apply-panel { padding: 1.2rem .9rem; }
+      .socials a { font-size: .6rem; gap: .2rem; }
+      .socials svg { width: 14px; height: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="index.html" aria-label="TEDxAASTMT home"><span class="red">TED</span><span class="red">x</span>AASTMT</a>
+      <a class="top-link" href="#apply">Apply to speak</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="rule" aria-hidden="true"></div>
+      <h1 id="title">Got an idea<br><em>worth sharing?</em></h1>
+      <p class="lede">
+        We're looking for speakers with something real to say. If you have an idea, a story or a
+        perspective that could change how people think, take our stage and share it.
+      </p>
+      <div class="hero-cta"><a class="btn" href="#apply">Start your application</a></div>
+    </section>
+
+    <section id="tips" aria-labelledby="tips-title">
+      <div class="sec-head">
+        <span class="kicker">Before you apply</span>
+        <h2 id="tips-title">What makes a great talk</h2>
+      </div>
+
+      <div class="tip-grid">
+        <article class="tip-card">
+          <span class="num">01</span>
+          <h3>One clear idea</h3>
+          <p>The best talks focus on a single idea and explain it well, rather than trying to cover everything.</p>
+        </article>
+
+        <article class="tip-card">
+          <span class="num">02</span>
+          <h3>Something new</h3>
+          <p>Bring a fresh angle: something the audience hasn't heard before, or a familiar topic seen differently.</p>
+        </article>
+
+        <article class="tip-card">
+          <span class="num">03</span>
+          <h3>Your own voice</h3>
+          <p>Your experience, your research, your story. Our coaches will help you shape it for the stage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="apply-panel" id="apply" aria-labelledby="apply-title">
+      <h2 id="apply-title">Speaker application</h2>
+      <p class="sub">
+        Tell us about yourself and the idea you'd like to share. We'll review every application
+        and contact shortlisted speakers by email or WhatsApp.
+      </p>
+      <p class="req-note">All questions are required <b>*</b></p>
+
+      <div id="notice" class="notice" role="alert"></div>
+
+      <form id="apply-form" novalidate>
+
+        <!-- ===== 1. Personal information ===== -->
+        <div class="form-block">
+          <div class="block-head">
+            <span class="num">01</span>
+            <h3>Personal information</h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="lbl" for="name">Full name <span class="req">*</span></label>
+              <input id="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-err">
+              <p class="error" id="name-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="age">Age <span class="req">*</span></label>
+              <input id="age" type="text" inputmode="numeric" autocomplete="off" maxlength="2" required aria-describedby="age-err">
+              <p class="error" id="age-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="email">Email address <span class="req">*</span></label>
+              <input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err">
+              <p class="error" id="email-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="phone">Phone number (WhatsApp) <span class="req">*</span></label>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-hint phone-err">
+              <p class="hint" id="phone-hint">Include your country code, e.g. +20 10 1234 5678</p>
+              <p class="error" id="phone-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="occupation">Current occupation / field of study <span class="req">*</span></label>
+              <input id="occupation" type="text" maxlength="120" required aria-describedby="occupation-err">
+              <p class="error" id="occupation-err" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="profile">Instagram or LinkedIn profile <span class="req">*</span></label>
+              <input id="profile" type="text" inputmode="url" autocomplete="url" maxlength="200" required aria-describedby="profile-hint profile-err">
+              <p class="hint" id="profile-hint">Paste a profile link or your @username</p>
+              <p class="error" id="profile-err" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 2. About you ===== -->
+        <div class="form-block">
+          <div class="block-head">
+            <span class="num">02</span>
+            <h3>About you</h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label class="lbl" for="about">Tell us a little about yourself <span class="req">*</span> <span class="note">(150–200 words)</span></label>
+              <textarea id="about" maxlength="2500" required aria-describedby="about-count about-err"></textarea>
+              <div class="meta-row">
+                <p class="error" id="about-err" role="alert"></p>
+                <p class="counter" id="about-count" aria-live="polite">0 words · aim for 150–200</p>
+              </div>
+            </div>
+
+            <fieldset class="field full" aria-describedby="speaking-err">
+              <legend class="lbl">Have you spoken publicly before? <span class="req">*</span></legend>
+              <div class="choices" id="speaking-group">
+                <label class="choice">
+                  <input type="radio" name="speaking" value="Yes, several times." required>
+                  <span>Yes, several times.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="speaking" value="Yes, once or twice.">
+                  <span>Yes, once or twice.</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="speaking" value="No, but I'm interested in trying.">
+                  <span>No, but I'm interested in trying.</span>
+                </label>
+              </div>
+              <p class="error" id="speaking-err" role="alert"></p>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- ===== 3. Your TEDx idea ===== -->
+        <div class="form-block">
+          <div class="block-head">
+            <span class="num">03</span>
+            <h3>Your TEDx idea</h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label class="lbl" for="talk-title">What is the title of your proposed talk? <span class="req">*</span></label>
+              <input id="talk-title" type="text" maxlength="150" required aria-describedby="talk-title-err">
+              <p class="error" id="talk-title-err" role="alert"></p>
+            </div>
+
+            <div class="field full">
+              <label class="lbl" for="idea">Describe your idea. What is the main message you want the audience to take away? <span class="req">*</span> <span class="note">(150–250 words)</span></label>
+              <textarea id="idea" class="tall" maxlength="3200" required aria-describedby="idea-count idea-err"></textarea>
+              <div class="meta-row">
+                <p class="error" id="idea-err" role="alert"></p>
+                <p class="counter" id="idea-count" aria-live="polite">0 words · aim for 150–250</p>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label class="lbl" for="worth">What makes this idea worth sharing? <span class="req">*</span></label>
+              <textarea id="worth" maxlength="2000" required aria-describedby="worth-err"></textarea>
+              <p class="error" id="worth-err" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 4. Additional information ===== -->
+        <div class="form-block">
+          <div class="block-head">
+            <span class="num">04</span>
+            <h3>Additional information</h3>
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="photo-label">Upload a recent photo of yourself <span class="req">*</span></span>
+            <input class="file-input" id="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                   required aria-labelledby="photo-label" aria-describedby="photo-hint photo-err">
+            <div class="photo-row" id="photo-row">
+              <div class="photo-preview" id="photo-preview" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8.5" r="4" stroke="currentColor" stroke-width="2"/>
+                  <path d="M4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="photo-actions">
+                <label class="file-btn" for="photo">Choose a photo</label>
+                <span class="file-name" id="photo-name">No photo chosen</span>
+              </div>
+            </div>
+            <p class="hint" id="photo-hint">JPG, PNG or WEBP, up to 5 MB. A clear photo of your face works best.</p>
+            <p class="error" id="photo-err" role="alert"></p>
+          </div>
+        </div>
+
+        <button class="btn block" type="submit" id="submit">Submit application</button>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <span class="done-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h2>Application received</h2>
+        <p id="done-text"></p>
+        <button class="btn" type="button" id="another">Submit another application</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <a class="wordmark" href="index.html" aria-label="TEDxAASTMT home"><span class="red">TED</span><span class="red">x</span>AASTMT</a>
+
+      <ul class="socials">
+        <li>
+          <a href="https://www.instagram.com/tedxaastmt/" target="_blank" rel="noopener noreferrer" aria-label="TEDxAASTMT on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+            </svg>
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a href="https://chat.whatsapp.com/CysEmqA07HfLkWu6Xxqxq0" target="_blank" rel="noopener noreferrer" aria-label="Join the WhatsApp group">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.56 0 .23 5.32.23 11.87c0 2.1.55 4.15 1.6 5.96L.13 24l6.33-1.66a11.9 11.9 0 0 0 5.63 1.43h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.45-8.42ZM12.1 21.75h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.67-.24-.38a9.83 9.83 0 0 1-1.51-5.23c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.87 9.87 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href="mailto:tedxaastmt26@gmail.com" aria-label="Email TEDxAASTMT">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Email
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="legal">
+      <span>This independent TEDx event is operated under license from TED.</span>
+      <span>Made by Razan AlOraby</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ============ CONFIG ============ */
+    // Paste the Web app URL of the SPEAKER Apps Script deployment here.
+    const APPLY_URL = "PASTE_YOUR_SPEAKER_WEB_APP_URL_HERE";
+    const MAX_PHOTO = 5 * 1024 * 1024;
+    const PHOTO_EXT = [".jpg", ".jpeg", ".png", ".webp"];
+    const MIN_AGE = 15;
+    const MAX_AGE = 99;
+
+    /* ============ ELEMENTS ============ */
+    const $ = (id) => document.getElementById(id);
+    const form = $("apply-form");
+    const done = $("done");
+    const notice = $("notice");
+    const submitButton = $("submit");
+    const photoInput = $("photo");
+    const photoName = $("photo-name");
+    const photoPreview = $("photo-preview");
+    const photoRow = $("photo-row");
+    const photoError = $("photo-err");
+    const speakingGroup = $("speaking-group");
+    const speakingError = $("speaking-err");
+    const previewPlaceholder = photoPreview.innerHTML;
+    let previewUrl = null;
+
+    function showNotice(message) {
+      notice.textContent = message || "";
+      notice.classList.toggle("show", Boolean(message));
+      if (message) notice.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetSubmitButton() {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit application";
+    }
+
+    function countWords(text) {
+      const t = text.trim();
+      return t ? t.split(/\s+/).length : 0;
+    }
+
+    /* ============ VALIDATION ============ */
+    function wordRange(min, max) {
+      return (v) => {
+        const n = countWords(v);
+        if (n === 0) return "This question is required.";
+        if (n < min) return "Please write at least " + min + " words (you have " + n + ").";
+        if (n > max) return "Please keep it to " + max + " words or fewer (you have " + n + ").";
+        return "";
+      };
+    }
+
+    const fields = {
+      name: {
+        el: $("name"), err: $("name-err"),
+        check(v) {
+          if (v.length < 3) return "Name must contain at least 3 characters.";
+          if (/\d/.test(v)) return "No numbers are allowed in the name.";
+          return "";
+        }
+      },
+      age: {
+        el: $("age"), err: $("age-err"),
+        check(v) {
+          if (!v) return "Please enter your age.";
+          const n = Number(v);
+          if (!/^\d{1,2}$/.test(v) || n < MIN_AGE || n > MAX_AGE) return "Please enter a valid age.";
+          return "";
+        }
+      },
+      email: {
+        el: $("email"), err: $("email-err"),
+        check(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address."; }
+      },
+      phone: {
+        el: $("phone"), err: $("phone-err"),
+        check(v) {
+          const digits = v.replace(/\D/g, "");
+          if (!v) return "Please enter your WhatsApp number.";
+          if (!/^[+\d\s()-]+$/.test(v) || digits.length < 8 || digits.length > 15) return "Please enter a valid phone number.";
+          return "";
+        }
+      },
+      occupation: {
+        el: $("occupation"), err: $("occupation-err"),
+        check(v) { return v.length >= 2 ? "" : "Please enter your occupation or field of study."; }
+      },
+      profile: {
+        el: $("profile"), err: $("profile-err"),
+        check(v) {
+          if (!v) return "Please add your Instagram or LinkedIn profile.";
+          const isLink = /(^|\/\/|\.)(instagram\.com|linkedin\.com)\/\S+/i.test(v);
+          const isHandle = /^@?[A-Za-z0-9._]{2,30}$/.test(v);
+          return isLink || isHandle ? "" : "Please paste an Instagram or LinkedIn link, or your @username.";
+        }
+      },
+      about: {
+        el: $("about"), err: $("about-err"),
+        check: wordRange(150, 200)
+      },
+      title: {
+        el: $("talk-title"), err: $("talk-title-err"),
+        check(v) { return v.length >= 3 ? "" : "Please enter the title of your talk."; }
+      },
+      idea: {
+        el: $("idea"), err: $("idea-err"),
+        check: wordRange(150, 250)
+      },
+      worth: {
+        el: $("worth"), err: $("worth-err"),
+        check(v) { return v.length >= 20 ? "" : "Please write at least 20 characters."; }
+      }
+    };
+
+    function validate(field) {
+      const message = field.check(field.el.value.trim());
+      field.err.textContent = message;
+      field.el.setAttribute("aria-invalid", message ? "true" : "false");
+      return !message;
+    }
+
+    Object.values(fields).forEach((field) => {
+      field.el.addEventListener("blur", () => validate(field));
+      field.el.addEventListener("input", () => {
+        if (field.el.getAttribute("aria-invalid") === "true") validate(field);
+      });
+    });
+
+    $("age").addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 2);
+    });
+
+    /* live word counters */
+    function setupCounter(textarea, counter, min, max) {
+      const update = () => {
+        const n = countWords(textarea.value);
+        counter.textContent = n + (n === 1 ? " word" : " words") + " · aim for " + min + "–" + max;
+        counter.classList.toggle("ok", n >= min && n <= max);
+        counter.classList.toggle("over", n > max);
+      };
+      textarea.addEventListener("input", update);
+      update();
+      return update;
+    }
+    const updateAboutCount = setupCounter($("about"), $("about-count"), 150, 200);
+    const updateIdeaCount = setupCounter($("idea"), $("idea-count"), 150, 250);
+
+    /* radio group */
+    function speakingValue() {
+      const checked = form.querySelector('input[name="speaking"]:checked');
+      return checked ? checked.value : "";
+    }
+    function validateSpeaking() {
+      const ok = Boolean(speakingValue());
+      speakingError.textContent = ok ? "" : "Please choose an option.";
+      speakingGroup.setAttribute("aria-invalid", ok ? "false" : "true");
+      return ok;
+    }
+    speakingGroup.addEventListener("change", validateSpeaking);
+
+    /* ============ PHOTO ============ */
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function checkPhoto(file) {
+      if (!file) return "Please upload a recent photo of yourself.";
+      const dot = file.name.lastIndexOf(".");
+      const ext = dot >= 0 ? file.name.slice(dot).toLowerCase() : "";
+      const typeOk = /^image\/(jpeg|png|webp)$/.test(file.type) || PHOTO_EXT.includes(ext);
+      if (!typeOk) return "Please upload a JPG, PNG or WEBP image.";
+      if (file.size > MAX_PHOTO) return "The photo is " + formatSize(file.size) + ". Please keep it under 5 MB.";
+      return "";
+    }
+
+    function clearPreview() {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      photoPreview.innerHTML = previewPlaceholder;
+      photoPreview.classList.remove("has-img");
+      photoName.textContent = "No photo chosen";
+    }
+
+    function setPhotoError(message) {
+      photoError.textContent = message;
+      photoRow.classList.toggle("invalid", Boolean(message));
+    }
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      const problem = checkPhoto(file);
+      setPhotoError(problem);
+      clearPreview();
+      if (problem) {
+        photoInput.value = "";
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      const img = document.createElement("img");
+      img.src = previewUrl;
+      img.alt = "";
+      photoPreview.innerHTML = "";
+      photoPreview.appendChild(img);
+      photoPreview.classList.add("has-img");
+      photoName.textContent = file.name + " · " + formatSize(file.size);
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          resolve(result.slice(result.indexOf(",") + 1));
+        };
+        reader.onerror = () => reject(new Error("Could not read the photo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ============ SUBMIT ============ */
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      showNotice("");
+      let firstInvalid = null;
+      const order = ["name", "age", "email", "phone", "occupation", "profile", "about"];
+      order.forEach((key) => {
+        if (!validate(fields[key]) && !firstInvalid) firstInvalid = fields[key].el;
+      });
+      if (!validateSpeaking() && !firstInvalid) firstInvalid = form.querySelector('input[name="speaking"]');
+      ["title", "idea", "worth"].forEach((key) => {
+        if (!validate(fields[key]) && !firstInvalid) firstInvalid = fields[key].el;
+      });
+
+      const photo = photoInput.files[0] || null;
+      const photoProblem = checkPhoto(photo);
+      setPhotoError(photoProblem);
+      if (photoProblem && !firstInvalid) firstInvalid = photoInput;
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        if (firstInvalid === photoInput) photoRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      if (APPLY_URL.indexOf("https://") !== 0) {
+        showNotice("The form isn't connected yet. Add the web app URL to APPLY_URL in speakers.html.");
+        return;
+      }
+
+      const payload = {
+        name: fields.name.el.value.trim(),
+        age: fields.age.el.value.trim(),
+        email: fields.email.el.value.trim().toLowerCase(),
+        phone: fields.phone.el.value.trim(),
+        occupation: fields.occupation.el.value.trim(),
+        profile: fields.profile.el.value.trim(),
+        about: fields.about.el.value.trim(),
+        speaking_experience: speakingValue(),
+        talk_title: fields.title.el.value.trim(),
+        idea: fields.idea.el.value.trim(),
+        worth_sharing: fields.worth.el.value.trim(),
+        photo: null
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Uploading application...";
+
+      try {
+        payload.photo = {
+          name: photo.name,
+          type: photo.type || "image/jpeg",
+          size: photo.size,
+          data: await fileToBase64(photo)
+        };
+
+        const res = await fetch(APPLY_URL, {
+          method: "POST",
+          // text/plain keeps this a "simple" request so Apps Script needs no CORS preflight.
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        let result = {};
+        try { result = await res.json(); } catch (e) { /* non-JSON reply */ }
+
+        if (res.ok && result.ok) {
+          $("done-text").textContent =
+            "Thanks, " + payload.name + ". We've received your talk idea \u201C" + payload.talk_title +
+            "\u201D. Our team will review it and get back to you by email or WhatsApp.";
+          resetForm();
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        showNotice(result.message || "Something went wrong. Please try again.");
+      } catch (err) {
+        console.error("Application request error:", err);
+        showNotice("We couldn't reach the server. Check your connection and press the button again.");
+      }
+
+      resetSubmitButton();
+    });
+
+    function resetForm() {
+      form.reset();
+      clearPreview();
+      setPhotoError("");
+      Object.values(fields).forEach((field) => {
+        field.err.textContent = "";
+        field.el.removeAttribute("aria-invalid");
+      });
+      speakingError.textContent = "";
+      speakingGroup.removeAttribute("aria-invalid");
+      updateAboutCount();
+      updateIdeaCount();
+      resetSubmitButton();
+    }
+
+    $("another").addEventListener("click", () => {
+      done.hidden = true;
+      form.hidden = false;
+      showNotice("");
+      resetSubmitButton();
+      $("apply").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("name").focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>
