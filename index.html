@@ -743,15 +743,6 @@
             </div>
 
             <div class="field full">
-              <label class="lbl" for="idea">Describe your idea. What is the main message you want the audience to take away? <span class="req">*</span> <span class="note">(up to 250 words)</span></label>
-              <textarea id="idea" class="tall" maxlength="3200" required aria-describedby="idea-count idea-err"></textarea>
-              <div class="meta-row">
-                <p class="error" id="idea-err" role="alert"></p>
-                <p class="counter" id="idea-count" aria-live="polite">0 / 250 words</p>
-              </div>
-            </div>
-
-            <div class="field full">
               <label class="lbl" for="worth">What makes this idea worth sharing? <span class="req">*</span></label>
               <textarea id="worth" maxlength="2000" required aria-describedby="worth-err"></textarea>
               <p class="error" id="worth-err" role="alert"></p>
@@ -947,10 +938,6 @@
         el: $("talk-title"), err: $("talk-title-err"),
         check(v) { return v.length >= 3 ? "" : "Please enter the title of your talk."; }
       },
-      idea: {
-        el: $("idea"), err: $("idea-err"),
-        check: wordLimit(250)
-      },
       worth: {
         el: $("worth"), err: $("worth-err"),
         check(v) { return v.length >= 20 ? "" : "Please write at least 20 characters."; }
@@ -988,7 +975,6 @@
       return update;
     }
     const updateAboutCount = setupCounter($("about"), $("about-count"), 200);
-    const updateIdeaCount = setupCounter($("idea"), $("idea-count"), 250);
 
     /* radio group */
     function speakingValue() {
@@ -1076,7 +1062,7 @@
         if (!validate(fields[key]) && !firstInvalid) firstInvalid = fields[key].el;
       });
       if (!validateSpeaking() && !firstInvalid) firstInvalid = form.querySelector('input[name="speaking"]');
-      ["title", "idea", "worth"].forEach((key) => {
+      ["title", "worth"].forEach((key) => {
         if (!validate(fields[key]) && !firstInvalid) firstInvalid = fields[key].el;
       });
 
@@ -1106,7 +1092,6 @@
         about: fields.about.el.value.trim(),
         speaking_experience: speakingValue(),
         talk_title: fields.title.el.value.trim(),
-        idea: fields.idea.el.value.trim(),
         worth_sharing: fields.worth.el.value.trim(),
         photo: null
       };
